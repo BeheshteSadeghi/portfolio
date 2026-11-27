@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Beheshte Sadeghi Sabzevari’s portfolio of n8n automation, energy forecasting, and applied machine learning.">
+  <meta name="theme-color" content="#101c24">
+  <title>Beheshte Sadeghi · Engineering Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-copy="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="wordmark" href="#" data-copy="name">Beheshte Sadeghi Sabzevari</a>
+      <nav aria-label="Main">
+        <a href="#featured" data-copy="selected">Selected work</a>
+        <a href="#catalog" data-copy="allProjects">Project catalog</a>
+      </nav>
+      <button type="button" class="language" id="language" aria-label="Switch to Persian">فارسی</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-layout">
+        <div>
+          <p class="eyebrow" data-copy="specialty">Automation · Energy forecasting · Applied ML</p>
+          <h1 data-copy="headline">From raw data to workflows you can test.</h1>
+          <p class="intro" data-copy="intro">I build n8n and Python projects with clear inputs, runnable demos, and measurable results. Explore the source, follow a setup guide, or check how a benchmark was run.</p>
+          <div class="hero-links">
+            <a class="primary" href="#featured" data-copy="explore">Explore projects</a>
+            <a class="secondary" href="https://github.com/BeheshteSadeghi" data-copy="github">GitHub profile</a>
+          </div>
+        </div>
+        <aside class="proof" aria-labelledby="proof-title">
+          <p class="eyebrow" data-copy="demoLabel">Featured demo</p>
+          <h2 id="proof-title" data-copy="proofTitle">Power grid forecasting</h2>
+          <p class="metric" data-copy="metric">24 hours</p>
+          <p data-copy="proofBody">Train on a synthetic week of hourly load data and generate the next day’s forecast with a credential-free demo.</p>
+          <a href="https://github.com/BeheshteSadeghi/PowerGrid_Forecasting_AnalyticalReport_Agent_n8n#run-the-forecasting-demo" data-copy="demoLink">See the demo instructions</a>
+        </aside>
+      </div>
+    </section>
+    <section class="wrap section" id="featured" aria-labelledby="featured-title">
+      <div class="section-intro">
+        <h2 id="featured-title" data-copy="selected">Selected work</h2>
+        <p data-copy="projectLead">Six projects that show my approach to automation, forecasting, and reporting.</p>
+      </div>
+      <div id="featured-projects" class="featured-grid"></div>
+    </section>
+    <section class="catalog-band" id="catalog" aria-labelledby="catalog-title">
+      <div class="wrap section">
+        <div class="section-intro">
+          <h2 id="catalog-title" data-copy="allProjects">Project catalog</h2>
+          <p data-copy="catalogLead">Browse all 17 projects by focus.</p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Project categories"></div>
+        <p id="result-count" role="status" aria-live="polite" class="result-count"></p>
+        <div class="catalog-grid" id="projects"></div>
+        <noscript><p><a href="https://github.com/BeheshteSadeghi?tab=repositories">Browse my repositories on GitHub</a>.</p></noscript>
+      </div>
+    </section>
+    <section class="wrap last-section" aria-labelledby="writing-title">
+      <div>
+        <h2 id="writing-title" data-copy="writing">Technical writing</h2>
+        <p data-copy="writingLead">A case study on battery dispatch, reinforcement learning, and how to compare two control policies.</p>
+        <a href="https://medium.com/@itsmesut/from-forecasting-to-learning-based-control-how-deep-reinforcement-learning-is-transforming-battery-7fac1ea26417" data-copy="read">Read the case study</a>
+      </div>
+      <div>
+        <h2 data-copy="contact">Connect</h2>
+        <p data-copy="contactLead">Find the source on GitHub or connect with me on LinkedIn.</p>
+        <a href="https://www.linkedin.com/in/beheshte-sadeghi-sabzevari-5142a07b/">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap" data-copy="name">Beheshte Sadeghi Sabzevari</div></footer>
+</body>
+</html>
