@@ -42,12 +42,19 @@
         </aside>
       </div>
     </section>
-    <section class="wrap section" id="featured" aria-labelledby="featured-title">
-      <div class="section-intro">
+    <section class="showcase section" id="featured" aria-labelledby="featured-title">
+      <div class="wrap section-intro showcase-intro">
         <h2 id="featured-title" data-copy="selected">Selected work</h2>
         <p data-copy="projectLead">Six projects that show my approach to automation, forecasting, and reporting.</p>
       </div>
-      <div id="featured-projects" class="featured-grid"></div>
+      <div class="gallery" id="gallery" aria-roledescription="carousel" aria-label="Selected projects">
+        <div id="featured-projects" class="gallery-stage"></div>
+        <div class="gallery-controls wrap">
+          <button type="button" class="gallery-arrow" id="gallery-prev" aria-label="Previous project">‹</button>
+          <p id="gallery-position" class="gallery-position" aria-live="polite"></p>
+          <button type="button" class="gallery-arrow" id="gallery-next" aria-label="Next project">›</button>
+        </div>
+      </div>
     </section>
     <section class="catalog-band" id="catalog" aria-labelledby="catalog-title">
       <div class="wrap section">

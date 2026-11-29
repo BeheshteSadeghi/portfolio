@@ -19,6 +19,7 @@ const translations = {
     all: 'All', automation: 'Automation', energy: 'Energy', ml: 'Applied ML', data: 'Data & tools',
     view: 'View repository', category: 'Project categories', nav: 'Main navigation',
     architecture: 'Power-grid forecasting workflow architecture', geography: 'Power BI geographic report preview',
+    galleryLabel: 'Selected projects', previous: 'Previous project', next: 'Next project',
   },
   fa: {
     skip: 'رفتن به محتوای اصلی', name: 'بهشته صادقی سبزواری', selected: 'پروژه‌های شاخص',
@@ -38,6 +39,7 @@ const translations = {
     all: 'همه', automation: 'اتوماسیون', energy: 'انرژی', ml: 'یادگیری ماشین', data: 'داده و ابزار',
     view: 'دیدن مخزن', category: 'دسته‌بندی پروژه‌ها', nav: 'منوی اصلی',
     architecture: 'معماری گردش‌کار پیش‌بینی شبکهٔ برق', geography: 'پیش‌نمایش داشبورد جغرافیا در Power BI',
+    galleryLabel: 'پروژه‌های شاخص', previous: 'پروژهٔ قبلی', next: 'پروژهٔ بعدی',
   },
 };
 
@@ -45,6 +47,10 @@ const groups = ['all', 'automation', 'energy', 'ml', 'data'];
 const filters = document.querySelector('#filters');
 const catalog = document.querySelector('#projects');
 const selections = document.querySelector('#featured-projects');
+const gallery = document.querySelector('#gallery');
+const galleryPosition = document.querySelector('#gallery-position');
+const previousButton = document.querySelector('#gallery-prev');
+const nextButton = document.querySelector('#gallery-next');
 const localeButton = document.querySelector('#language');
 const countLabel = document.querySelector('#result-count');
 const byName = new Map(projects.map(project => [project.repo, project]));
@@ -59,6 +65,10 @@ try {
   // The preference is optional.
 }
 let selectedGroup = 'all';
+let galleryIndex = 0;
+let galleryTimer;
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const artStyles = ['forecast', 'quality', 'audio', 'market', 'battery', 'dashboard'];
 
 function element(tag, text, className) {
   const item = document.createElement(tag);
@@ -91,6 +101,52 @@ function repositoryCard(project, prominent) {
   return card;
 }
 
+function galleryCard(project, index) {
+  const title = language === 'fa' ? project.titleFa : project.title;
+  const card = element('a', '', 'gallery-card');
+  card.href = github + '/' + project.repo;
+  card.setAttribute('aria-label', translations[language].view + ' ' + title);
+  card.setAttribute('aria-roledescription', 'slide');
+  card.dataset.index = index;
+  const visual = element('span', '', 'gallery-visual art-' + artStyles[index]);
+  visual.setAttribute('aria-hidden', 'true');
+  visual.append(element('span', '', 'art-orbit'), element('span', '', 'art-core'), element('span', '', 'art-detail'));
+  const body = element('span', '', 'gallery-card-body');
+  const category = element('span', project.stack, 'gallery-stack');
+  category.dir = 'ltr';
+  body.append(category, element('span', title, 'gallery-title'),
+    element('span', language === 'fa' ? project.introFa : project.intro, 'gallery-description'));
+  card.append(visual, body);
+  return card;
+}
+
+function updateGallery() {
+  const cards = [...selections.children];
+  cards.forEach((card, index) => {
+    let distance = (index - galleryIndex + cards.length) % cards.length;
+    if (distance > cards.length / 2) distance -= cards.length;
+    card.classList.toggle('is-active', distance === 0);
+    card.classList.toggle('is-before', distance === -1);
+    card.classList.toggle('is-after', distance === 1);
+    card.classList.toggle('is-distant', Math.abs(distance) > 1);
+    card.tabIndex = Math.abs(distance) > 1 ? -1 : 0;
+    card.setAttribute('aria-hidden', String(Math.abs(distance) > 1));
+  });
+  const current = byName.get(featured[galleryIndex]);
+  galleryPosition.textContent = `${galleryIndex + 1} / ${featured.length} · ${language === 'fa' ? current.titleFa : current.title}`;
+}
+
+function moveGallery(step) {
+  galleryIndex = (galleryIndex + step + featured.length) % featured.length;
+  updateGallery();
+}
+
+function stopGallery() { clearInterval(galleryTimer); }
+function startGallery() {
+  stopGallery();
+  if (!motionPreference.matches && !document.hidden) galleryTimer = setInterval(() => moveGallery(1), 4800);
+}
+
 function switchFilter(group) {
   selectedGroup = group;
   const results = projects.filter(project => group === 'all' || group === project.group);
@@ -120,7 +176,11 @@ function renderLanguage() {
     filter.addEventListener('click', () => switchFilter(group));
     return filter;
   }));
-  selections.replaceChildren(...featured.map(repo => repositoryCard(byName.get(repo), true)));
+  gallery.setAttribute('aria-label', text.galleryLabel);
+  previousButton.setAttribute('aria-label', text.previous);
+  nextButton.setAttribute('aria-label', text.next);
+  selections.replaceChildren(...featured.map((repo, index) => galleryCard(byName.get(repo), index)));
+  updateGallery();
   switchFilter(selectedGroup);
 }
 
@@ -133,4 +193,19 @@ localeButton.addEventListener('click', () => {
   }
   renderLanguage();
 });
+previousButton.addEventListener('click', () => { moveGallery(-1); startGallery(); });
+nextButton.addEventListener('click', () => { moveGallery(1); startGallery(); });
+gallery.addEventListener('mouseenter', stopGallery);
+gallery.addEventListener('mouseleave', startGallery);
+gallery.addEventListener('focusin', stopGallery);
+gallery.addEventListener('focusout', event => { if (!gallery.contains(event.relatedTarget)) startGallery(); });
+gallery.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    moveGallery(event.key === 'ArrowRight' ? 1 : -1);
+  }
+});
+document.addEventListener('visibilitychange', startGallery);
+motionPreference.addEventListener('change', startGallery);
 renderLanguage();
+startGallery();
